@@ -136,7 +136,7 @@ Dynamic circuits (if_test)
 Statevector simulation
 Reproducible seeding
 nbformat notebook generation
-Headless nbconvert CI
+Headless nbconvert execution
 Perceptual colormap design
 ```
 </td></tr>
@@ -270,14 +270,8 @@ colormap properties claimed above (`--no-style` skips it).
 
 ### CI
 
-[`.github/workflows/gates.yml`](.github/workflows/gates.yml) runs on every push
-and pull request:
-
-- **smoke, style and lint** — `tools/smoke_gate.py`, `tools/check_style.py` and
-  `tools/build.py --lint-only` over all 24 notebooks.
-- **headless nbconvert** — regenerates and executes A01 and B13 from their
-  generators under the `quth` kernel, one notebook from each track. Executing
-  all 24 would run for over an hour; these two cover the whole path.
+[`.github/workflows/gates.yml`](.github/workflows/gates.yml) runs
+`tools/build.py --lint-only` over all 24 notebooks on every pull request.
 
 ---
 
